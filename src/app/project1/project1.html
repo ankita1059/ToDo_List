@@ -1,0 +1,33 @@
+<h1>To Do List</h1>
+<input type="text" [(ngModel)]="task" placeholder="Enter the task">
+<button (click)="addTask()">Add Task</button>
+@for (item of tasklist; track item.id) {
+  <ul class="task-list">
+    <li>{{ item.id }}</li>
+    
+    <li>
+      @if (editingTaskId === item.id) {
+        <input type="text" [(ngModel)]="editedTaskText" />
+      } @else {
+        <span>{{ item.task }}</span>
+      }
+    </li>
+
+    <li>
+      @if (editingTaskId !== item.id) {
+        <button (click)="editTask(item.id)">Edit</button>
+      }
+    </li>
+
+    <li>
+      <button (click)="deleteTask(item.id)">Delete</button>
+    </li>
+
+    @if (editingTaskId === item.id) {
+      <li><button (click)="saveTask(item.id)">Save</button></li>
+      <li><button (click)="cancelEdit()">Cancel</button></li>
+    }
+  </ul>
+}
+
+
